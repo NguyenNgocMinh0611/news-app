@@ -400,14 +400,14 @@ html.dark-mode {
       color: var(--dm-text-muted);
     }
 
-    &__avatar--anonymous {
-      background-color: #666;
-    }
-
     &__option,
     &__item-author,
     &__item-content {
       color: var(--dm-text);
+    }
+
+    &__avatar--anonymous {
+      background-color: #666;
     }
 
     &__textarea {
@@ -482,6 +482,144 @@ html.dark-mode {
       border-color: var(--dm-border);
       color: var(--dm-text);
     }
-    &__title { color: var(--dm-text); }
+
+    &__field label,
+    &__title,
+    &__success p {
+      color: var(--dm-text);
+    }
+
+    &__close {
+      color: var(--dm-text-muted);
+    }
+  }
+
+  /* Các trang danh sách, bộ lọc và phản hồi */
+  .news-feed {
+    &__note {
+      color: var(--dm-text-muted);
+    }
+
+    &__toolbar {
+      background: var(--dm-bg-secondary);
+      color: var(--dm-text);
+
+      button {
+        background: var(--dm-bg-secondary);
+        border-color: #e74c3c;
+        color: #ff8a8a;
+      }
+
+      input,
+      select {
+        background: var(--dm-bg);
+        border-color: var(--dm-border);
+        color: var(--dm-text);
+      }
+    }
+  }
+
+  .news-card {
+    &__thumb {
+      background: var(--dm-bg);
+    }
+
+    &__date {
+      color: var(--dm-text-muted);
+    }
+  }
+
+  .news-pagination {
+    &__status {
+      color: var(--dm-text);
+    }
+
+    button {
+      background: var(--dm-bg-secondary);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+
+      &:disabled {
+        background: #222;
+        color: #666;
+      }
+    }
+  }
+
+  .category-tabs {
+    &__item {
+      background: var(--dm-bg-secondary);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+
+      &--active {
+        background: #c0392b;
+        border-color: #c0392b;
+        color: #fff;
+      }
+    }
+  }
+
+  .article-filters {
+    background: var(--dm-bg-secondary);
+    border-color: var(--dm-border);
+
+    label {
+      color: var(--dm-text-muted);
+    }
+
+    select,
+    input,
+    &__clear {
+      background: var(--dm-bg);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+    }
+
+    &__clear {
+      color: #ff8a8a;
+    }
+  }
+
+  .category-page,
+  .search-results {
+    input {
+      background: var(--dm-bg-secondary);
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+
+      &::placeholder {
+        color: var(--dm-text-muted);
+      }
+    }
+
+    button {
+      background: var(--dm-bg-secondary);
+      color: #ff8a8a;
+    }
+  }
+
+  .search-results__header p {
+    color: var(--dm-text-muted);
+  }
+
+  .recommended-for-you {
+    &__eyebrow {
+      color: var(--dm-text-muted);
+    }
+
+    button {
+      background: var(--dm-bg-secondary);
+      color: #ff8a8a;
+    }
+  }
+
+  .error-page {
+    background: var(--dm-bg);
+    color: var(--dm-text);
+
+    &__desc {
+      color: var(--dm-text-muted);
+    }
   }
 }
