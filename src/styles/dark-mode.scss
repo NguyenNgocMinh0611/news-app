@@ -153,6 +153,213 @@ html.dark-mode {
   .article-main {
     background: var(--dm-bg-secondary);
   }
+
+  .article-header {
+    &__top {
+      border-bottom-color: var(--dm-border);
+    }
+
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__description {
+      color: var(--dm-text);
+    }
+  }
+
+  .article-meta {
+    border-bottom-color: var(--dm-border);
+
+    &__author {
+      color: var(--dm-text);
+    }
+
+    &__time {
+      color: var(--dm-text-muted);
+    }
+  }
+
+  .article-category-nav {
+    &__main,
+    &__link {
+      color: var(--dm-text);
+    }
+
+    &__main:hover,
+    &__link:hover {
+      color: #e74c3c;
+    }
+  }
+
+  .article-image__caption {
+    color: var(--dm-text-muted);
+  }
+
+  .popular-topics {
+    background: var(--dm-bg-secondary);
+    border-color: var(--dm-border);
+
+    &__item + &__item {
+      border-top-color: var(--dm-border);
+    }
+
+    &__link {
+      color: var(--dm-text);
+
+      &:hover {
+        background: var(--dm-hover);
+        color: #e74c3c;
+      }
+    }
+
+    &__count {
+      color: #6b6b6b;
+    }
+
+    &__status {
+      color: var(--dm-text-muted);
+    }
+  }
+
+  .recommended-articles {
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__source {
+      color: #7fb8dd;
+    }
+
+    &__image-wrapper {
+      background-color: var(--dm-bg);
+    }
+  }
+
+  .dont-miss {
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__time {
+      color: var(--dm-text-muted);
+    }
+
+    &__description {
+      color: var(--dm-text-muted);
+    }
+
+    &__image-link {
+      background-color: var(--dm-bg);
+    }
+  }
+
+  .related-articles {
+    &__box {
+      background-color: var(--dm-bg-secondary);
+      border-color: var(--dm-border);
+    }
+
+    &__item,
+    &__item::marker {
+      color: var(--dm-text-muted);
+    }
+
+    &__link {
+      color: var(--dm-text);
+
+      &:hover {
+        color: #e74c3c;
+      }
+    }
+
+    &__tag {
+      border-color: var(--dm-border);
+      color: var(--dm-text-muted);
+
+      &:hover {
+        border-color: #e74c3c;
+        background-color: rgba(231, 76, 60, 0.12);
+        color: #e74c3c;
+      }
+    }
+  }
+
+  .text-to-speech {
+    &__btn {
+      background: var(--dm-bg-secondary);
+      border-color: #e74c3c;
+      color: #ff8a8a;
+
+      &:hover,
+      &--playing {
+        background: #c0392b;
+        color: #fff;
+      }
+    }
+
+    &__btn--stop {
+      border-color: var(--dm-border);
+      color: var(--dm-text-muted);
+
+      &:hover {
+        background: var(--dm-hover);
+        color: var(--dm-text);
+      }
+    }
+
+    &__unsupported {
+      color: var(--dm-text-muted);
+    }
+  }
+
+  .featured-article {
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__meta {
+      color: var(--dm-text-muted);
+    }
+
+    &__description {
+      color: var(--dm-text);
+    }
+  }
+
+  .featured-article-list {
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__meta {
+      color: var(--dm-text-muted);
+    }
+
+    &__description {
+      color: var(--dm-text-muted);
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--dm-bg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #555;
+    }
+  }
+
+  .featured-news-card {
+    background: var(--dm-bg-secondary);
+
+    &__title {
+      color: var(--dm-text);
+    }
+
+    &__meta {
+      color: var(--dm-text-muted);
+    }
+  }
   .article-summary {
     border-color: #704040;
     background: #302323;
@@ -188,8 +395,13 @@ html.dark-mode {
 
     &__identity-label,
     &__hint,
-    &__item-time {
+    &__item-time,
+    &__count {
       color: var(--dm-text-muted);
+    }
+
+    &__avatar--anonymous {
+      background-color: #666;
     }
 
     &__option,
