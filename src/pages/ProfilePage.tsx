@@ -2,10 +2,18 @@ import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store/Store';
 import { logout } from '@/store/slice/AuthSlice';
+import { setFontSize, type FontSizeLevel } from '@/store/slice/FontSizeSlice';
+import { toggleDarkMode } from '@/store/slice/DarkModeSlice';
 import { toArticleId } from '@/features/news/components/NewsCard';
 import '@/styles/ProfilePage.scss';
 
 const RECENT_LIMIT = 5;
+
+const FONT_OPTIONS: { level: FontSizeLevel; label: string }[] = [
+  { level: 'small', label: 'Nhỏ' },
+  { level: 'medium', label: 'Vừa' },
+  { level: 'large', label: 'To' },
+];
 
 const dateFormatter = new Intl.DateTimeFormat('vi-VN', {
   day: '2-digit',
@@ -18,6 +26,8 @@ export function ProfilePage() {
   const loggedInEmail = useSelector((state: RootState) => state.auth.loggedInEmail);
   const bookmarks = useSelector((state: RootState) => state.bookmark.bookmarks);
   const history = useSelector((state: RootState) => state.readingHistory.history);
+  const fontSizeLevel = useSelector((state: RootState) => state.fontSize.level);
+  const isDarkMode = useSelector((state: RootState) => state.darkMode.enabled);
   const avatarInitial = loggedInEmail?.trim().charAt(0).toUpperCase() ?? '';
   const totalReads = history.reduce((sum, item) => sum + item.readCount, 0);
   const recentHistory = history.slice(0, RECENT_LIMIT);
@@ -142,6 +152,49 @@ export function ProfilePage() {
           <Link to="/" className="profile-page__link">Về trang chủ</Link>
         </section>
       )}
+
+      <section className="profile-page__panel profile-page__panel--prefs" aria-labelledby="profile-prefs-title">
+        <h2 id="profile-prefs-title">Tùy chọn hiển thị</h2>
+
+        <div className="profile-page__pref">
+          <div>
+            <h3>Cỡ chữ</h3>
+            <p>Điều chỉnh cỡ chữ cho toàn bộ trang.</p>
+          </div>
+          <div className="profile-page__segmented" role="group" aria-label="Cỡ chữ">
+            {FONT_OPTIONS.map((option) => (
+              <button
+                key={option.level}
+                type="button"
+                className={fontSizeLevel === option.level ? 'is-active' : ''}
+                aria-pressed={fontSizeLevel === option.level}
+                onClick={() => dispatch(setFontSize(option.level))}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="profile-page__pref">
+          <div>
+            <h3>Chế độ tối</h3>
+            <p>Giao diện tối giúp đọc dễ chịu hơn vào buổi tối.</p>
+          </div>
+          <button
+            type="button"
+            className={`profile-page__switch${isDarkMode ? ' profile-page__switch--on' : ''}`}
+            role="switch"
+            aria-checked={isDarkMode}
+            onClick={() => dispatch(toggleDarkMode())}
+          >
+            <span className="profile-page__switch-track" aria-hidden="true">
+              <span className="profile-page__switch-thumb" />
+            </span>
+            {isDarkMode ? 'Đang bật' : 'Đang tắt'}
+          </button>
+        </div>
+      </section>
     </main>
   );
 }
