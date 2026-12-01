@@ -6,7 +6,7 @@ interface ArticleContentProps {
 }
 export default function ArticleContent({ content }: ArticleContentProps) {
   return (
-    <div className="article-content">
+    <div id="article-content" className="article-content">
       {content.map((block, index) => {
         switch (block.type) {
           case "heading":

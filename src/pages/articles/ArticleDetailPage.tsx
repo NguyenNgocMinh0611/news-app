@@ -26,6 +26,7 @@ import { useEffect, useRef } from 'react';
 import { useReadingHistory } from '@/features/reading-history/hooks/useReadingHistory';
 import { HighlightToolbar } from '@/features/highlights/components/HighlightToolbar';
 import { useTextSelection } from '@/features/highlights/hooks/useTextSelection';
+import { useHighlight } from '@/features/highlights/hooks/useHighlight';
 import type { HighlightColor } from '@/features/highlights/types';
 
 function toDetailArticle(rss: RssArticle): DetailArticle {
@@ -57,6 +58,8 @@ export default function ArticleDetailPage() {
   const { addArticle } = useReadingHistory();
   const savedArticleLink = useRef<string | null>(null);
   
+  const articleId = rssArticle ? toArticleId(rssArticle.link) : '';
+  
   const {
     selectedRange,
     toolbarPosition,
@@ -64,8 +67,11 @@ export default function ArticleDetailPage() {
     clearCurrentSelection,
   } = useTextSelection();
 
+  const { applyHighlightToSelection } = useHighlight(articleId);
+
   const handleColorSelect = (color: HighlightColor) => {
     console.log('Color selected:', color, 'Range:', selectedRange);
+    applyHighlightToSelection(color, selectedRange);
     clearCurrentSelection();
   };
 
