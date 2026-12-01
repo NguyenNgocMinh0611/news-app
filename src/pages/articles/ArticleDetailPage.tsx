@@ -24,6 +24,9 @@ import DontMissArticles from '@/features/articles/components/DontMissArticles';
 import PopularTopics from '@/features/articles/components/PopularTopics';
 import { useEffect, useRef } from 'react';
 import { useReadingHistory } from '@/features/reading-history/hooks/useReadingHistory';
+import { HighlightToolbar } from '@/features/highlights/components/HighlightToolbar';
+import { useTextSelection } from '@/features/highlights/hooks/useTextSelection';
+import type { HighlightColor } from '@/features/highlights/types';
 
 function toDetailArticle(rss: RssArticle): DetailArticle {
   const content: ArticleContentBlock[] = rss.content?.length
@@ -53,6 +56,19 @@ export default function ArticleDetailPage() {
   const { article: rssArticle, loading, error, retry } = useArticleDetail();
   const { addArticle } = useReadingHistory();
   const savedArticleLink = useRef<string | null>(null);
+  
+  const {
+    selectedRange,
+    toolbarPosition,
+    isToolbarVisible,
+    clearCurrentSelection,
+  } = useTextSelection();
+
+  const handleColorSelect = (color: HighlightColor) => {
+    console.log('Color selected:', color, 'Range:', selectedRange);
+    clearCurrentSelection();
+  };
+
   const {
     articles: rssArticles,
     loading: rssArticlesLoading,
@@ -186,6 +202,14 @@ export default function ArticleDetailPage() {
       <div className="article-container">
         <div className="article-layout">
           <article className="article-main">
+            {isToolbarVisible && toolbarPosition && (
+              <HighlightToolbar
+                isVisible={isToolbarVisible}
+                position={toolbarPosition}
+                onColorSelect={handleColorSelect}
+                onClose={clearCurrentSelection}
+              />
+            )}
             <ArticleCategoryNav category={article.category} />
             <ArticleHeader article={article} />
             {article.description?.trim() && (
