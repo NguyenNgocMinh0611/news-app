@@ -1,13 +1,14 @@
 import { useCallback, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import type { RootState } from "@/store/Store";
 import { addHighlight, removeHighlight as removeHighlightAction } from "@/store/slice/HighlightSlice";
 import { applyHighlight, restoreHighlights, removeHighlightFromDOM } from "../utils/highlightUtils";
 import type { HighlightColor, HighlightRange } from "../types";
 
 export function useHighlight(articleId: string) {
   const dispatch = useAppDispatch();
-  const highlights = useAppSelector((state: { highlight: { highlights: any[]; }; }) => 
-    state.highlight.highlights.filter((h: { articleId: string; }) => h.articleId === articleId)
+  const highlights = useAppSelector((state: RootState) => 
+    state.highlight.highlights.filter(h => h.articleId === articleId)
   );
 
 
