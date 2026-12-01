@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { getRssFeed, getRssFeedBySlug } from '@/features/news/data/rssFeeds';
 import { getChildCategoryFilterGroups } from '@/features/news/utils/articleFilters';
@@ -27,6 +27,11 @@ export function CategoryPage() {
   const startDate = searchParams.get('from') ?? '';
   const endDate = searchParams.get('to') ?? '';
   const keyword = searchParams.get('keyword') ?? '';
+  const [keywordDraft, setKeywordDraft] = useState(keyword);
+  const isComposingRef = useRef(false);
+  useEffect(() => {
+    if (!isComposingRef.current) setKeywordDraft(keyword);
+  }, [keyword]);
   const requestedPage = Number(searchParams.get('page') ?? 1);
   const activeFeed = filterCategory ? getRssFeed(filterCategory) : feed;
   const { articles, loading, error, retry } = useRssArticles(
@@ -109,8 +114,21 @@ export function CategoryPage() {
           Từ khóa
           <input
             type="search"
-            value={keyword}
-            onChange={(event) => updateParams({ keyword: event.target.value, page: 1 })}
+            value={keywordDraft}
+            onCompositionStart={() => {
+              isComposingRef.current = true;
+            }}
+            onCompositionEnd={(event) => {
+              isComposingRef.current = false;
+              setKeywordDraft(event.currentTarget.value);
+              updateParams({ keyword: event.currentTarget.value, page: 1 });
+            }}
+            onChange={(event) => {
+              const value = event.target.value;
+              setKeywordDraft(value);
+              if (isComposingRef.current) return;
+              updateParams({ keyword: value, page: 1 });
+            }}
             placeholder="Tìm trong chuyên mục"
           />
         </label>
