@@ -51,6 +51,7 @@ export function NoteModal({
           >×
           </button>
         </header>
+        <p className="note-modal__highlight-label">Đoạn được highlight</p>
         <blockquote className="note-modal__highlight">
           {highlight.text}
         </blockquote>

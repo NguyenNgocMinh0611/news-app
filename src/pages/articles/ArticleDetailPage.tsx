@@ -62,6 +62,7 @@ export default function ArticleDetailPage() {
   const dispatch = useAppDispatch();
   const savedArticleLink = useRef<string | null>(null);
   const [selectedHighlightId, setSelectedHighlightId] = useState<string | null>(null);
+  const [selectedHighlightText, setSelectedHighlightText] = useState('');
   
   const articleId = rssArticle ? toArticleId(rssArticle.link) : '';
   
@@ -73,9 +74,18 @@ export default function ArticleDetailPage() {
   } = useTextSelection();
 
   const { applyHighlightToSelection, highlights } = useHighlight(articleId);
-  const selectedHighlight = highlights.find(
+  const selectedHighlightRecord = highlights.find(
     (highlight) => highlight.id === selectedHighlightId,
   );
+  const selectedHighlight = selectedHighlightRecord
+    ? {
+        ...selectedHighlightRecord,
+        text: selectedHighlightRecord.text?.trim()
+          ? selectedHighlightRecord.text
+          : selectedHighlightText,
+      }
+    : undefined;
+
   const handleArticleClick = (event: React.MouseEvent<HTMLElement>) => {
     if (!(event.target instanceof Element)) return;
     const highlightElement = event.target.closest<HTMLElement>(
@@ -84,7 +94,13 @@ export default function ArticleDetailPage() {
     const highlightId = highlightElement?.dataset.highlightId;
     if (highlightId && highlights.some((highlight) => highlight.id === highlightId)) {
       setSelectedHighlightId(highlightId);
+      setSelectedHighlightText(highlightElement.textContent?.trim() ?? '');
     }
+  };
+
+  const closeNoteModal = () => {
+    setSelectedHighlightId(null);
+    setSelectedHighlightText('');
   };
 
   const handleColorSelect = (color: HighlightColor) => {
@@ -291,13 +307,13 @@ export default function ArticleDetailPage() {
           highlight={selectedHighlight}
           onSave={(note) => {
             dispatch(updateNote({ highlightId: selectedHighlight.id, note }));
-            setSelectedHighlightId(null);
+            closeNoteModal();
           }}
           onDelete={() => {
             dispatch(deleteNote(selectedHighlight.id));
-            setSelectedHighlightId(null);
+            closeNoteModal();
           }}
-          onClose={() => setSelectedHighlightId(null)}
+          onClose={closeNoteModal}
         />
       )}
     </main>
