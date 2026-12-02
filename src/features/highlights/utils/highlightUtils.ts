@@ -16,7 +16,9 @@ export function applyHighlight(
       console.error("Container not found:", containerId);
       return false;
     }
-
+    if (container.querySelector(`mark[data-highlight-id="${highlightId}"]`)) {
+      return true;
+    }
     const textContent = container.textContent || "";
     const textToHighlight = textContent.substring(startOffset, endOffset);
 

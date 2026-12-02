@@ -39,11 +39,11 @@ export const highlightSlice = createSlice({
   reducers: {
     addHighlight: (
       state,
-      action: PayloadAction<Omit<Highlight, "id" | "createdAt">>
+      action: PayloadAction<Omit<Highlight, "id" | "createdAt"> & { id?: string }>
     ) => {
       const newHighlight: Highlight = {
         ...action.payload,
-        id: crypto.randomUUID(),
+        id: action.payload.id ?? crypto.randomUUID(),
         createdAt: new Date().toISOString(),
       };
       state.highlights.push(newHighlight);
