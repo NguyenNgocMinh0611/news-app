@@ -5,6 +5,7 @@ import {Provider} from "react-redux";
 import {store} from "@/store/Store";
 import "@/styles/font-size.scss";
 import "@/styles/dark-mode.scss";
+import "@/styles/Highlight.scss";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
