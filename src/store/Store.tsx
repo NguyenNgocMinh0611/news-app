@@ -6,6 +6,7 @@ import darkModeReducer from "@/store/slice/DarkModeSlice";
 import authReducer from "@/store/slice/AuthSlice";
 import bookmarkReducer from "@/store/slice/BookmarkSlice";
 import readingHistoryReducer from "@/store/slice/ReadingHistorySlice";
+import highlightReducer from "@/store/slice/HighlightSlice";
 
 export const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ export const store = configureStore({
     auth: authReducer,
     bookmark: bookmarkReducer,
     readingHistory: readingHistoryReducer,
+    highlight: highlightReducer,
   },
 });
 
