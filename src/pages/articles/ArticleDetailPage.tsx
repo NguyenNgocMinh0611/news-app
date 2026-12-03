@@ -25,6 +25,7 @@ import PopularTopics from '@/features/articles/components/PopularTopics';
 import { useEffect, useRef, useState } from 'react';
 import { useReadingHistory } from '@/features/reading-history/hooks/useReadingHistory';
 import { HighlightToolbar } from '@/features/highlights/components/HighlightToolbar';
+import { HighlightsSidebar } from '@/features/highlights/components/HighlightsSidebar';
 import { NoteModal } from '@/features/highlights/components/NoteModal';
 import { useTextSelection } from '@/features/highlights/hooks/useTextSelection';
 import { useHighlight } from '@/features/highlights/hooks/useHighlight';
@@ -73,7 +74,7 @@ export default function ArticleDetailPage() {
     clearCurrentSelection,
   } = useTextSelection();
 
-  const { applyHighlightToSelection, highlights } = useHighlight(articleId);
+  const { applyHighlightToSelection, highlights, removeHighlight } = useHighlight(articleId);
   const selectedHighlightRecord = highlights.find(
     (highlight) => highlight.id === selectedHighlightId,
   );
@@ -296,7 +297,15 @@ export default function ArticleDetailPage() {
               articles={rssArticles.filter((rss) => rss.id !== rssArticle.id)}
             />
           </article>
-          <aside className="article-sidebar" aria-label="Chủ đề nổi bật">
+          <aside className="article-sidebar" aria-label="Highlights và chủ đề nổi bật">
+            <HighlightsSidebar
+              highlights={highlights}
+              onSelect={(highlight) => {
+                setSelectedHighlightId(highlight.id);
+                setSelectedHighlightText(highlight.text);
+              }}
+              onDelete={removeHighlight}
+            />
             <PopularTopics />
           </aside>
         </div>
