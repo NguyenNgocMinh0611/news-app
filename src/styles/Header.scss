@@ -571,7 +571,7 @@ input {
   background: $color-red;
   position: relative;
   z-index: $z-dropdown;
-  overflow-x: auto;
+  overflow: visible;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -615,6 +615,7 @@ input {
   position: absolute;
   top: 100%;
   left: 0;
+  z-index: $z-dropdown + 1;
   min-width: 190px;
   background: $color-white;
   border: 1px solid $color-border;
@@ -745,10 +746,6 @@ input {
 
   .menu-link {
     white-space: nowrap;
-  }
-
-  .sub-menu {
-    display: none !important;
   }
 }
 

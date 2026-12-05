@@ -22,12 +22,16 @@ import type { FeaturedNewsData } from '@/types/featured-news';
 import FeaturedNewsSection from '@/features/articles/components/feature/FeaturedNewsSection';
 import DontMissArticles from '@/features/articles/components/DontMissArticles';
 import PopularTopics from '@/features/articles/components/PopularTopics';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReadingHistory } from '@/features/reading-history/hooks/useReadingHistory';
 import { HighlightToolbar } from '@/features/highlights/components/HighlightToolbar';
+import { HighlightsSidebar } from '@/features/highlights/components/HighlightsSidebar';
+import { NoteModal } from '@/features/highlights/components/NoteModal';
 import { useTextSelection } from '@/features/highlights/hooks/useTextSelection';
 import { useHighlight } from '@/features/highlights/hooks/useHighlight';
 import type { HighlightColor } from '@/features/highlights/types';
+import { deleteNote, updateNote } from '@/store/slice/HighlightSlice';
+import { useAppDispatch } from '@/store/hooks';
 
 function toDetailArticle(rss: RssArticle): DetailArticle {
   const content: ArticleContentBlock[] = rss.content?.length
@@ -56,7 +60,10 @@ function toDetailArticle(rss: RssArticle): DetailArticle {
 export default function ArticleDetailPage() {
   const { article: rssArticle, loading, error, retry } = useArticleDetail();
   const { addArticle } = useReadingHistory();
+  const dispatch = useAppDispatch();
   const savedArticleLink = useRef<string | null>(null);
+  const [selectedHighlightId, setSelectedHighlightId] = useState<string | null>(null);
+  const [selectedHighlightText, setSelectedHighlightText] = useState('');
   
   const articleId = rssArticle ? toArticleId(rssArticle.link) : '';
   
@@ -67,7 +74,35 @@ export default function ArticleDetailPage() {
     clearCurrentSelection,
   } = useTextSelection();
 
-  const { applyHighlightToSelection } = useHighlight(articleId);
+  const { applyHighlightToSelection, highlights, removeHighlight } = useHighlight(articleId);
+  const selectedHighlightRecord = highlights.find(
+    (highlight) => highlight.id === selectedHighlightId,
+  );
+  const selectedHighlight = selectedHighlightRecord
+    ? {
+        ...selectedHighlightRecord,
+        text: selectedHighlightRecord.text?.trim()
+          ? selectedHighlightRecord.text
+          : selectedHighlightText,
+      }
+    : undefined;
+
+  const handleArticleClick = (event: React.MouseEvent<HTMLElement>) => {
+    if (!(event.target instanceof Element)) return;
+    const highlightElement = event.target.closest<HTMLElement>(
+      'mark[data-highlight-id]',
+    );
+    const highlightId = highlightElement?.dataset.highlightId;
+    if (highlightId && highlights.some((highlight) => highlight.id === highlightId)) {
+      setSelectedHighlightId(highlightId);
+      setSelectedHighlightText(highlightElement.textContent?.trim() ?? '');
+    }
+  };
+
+  const closeNoteModal = () => {
+    setSelectedHighlightId(null);
+    setSelectedHighlightText('');
+  };
 
   const handleColorSelect = (color: HighlightColor) => {
     console.log('Color selected:', color, 'Range:', selectedRange);
@@ -207,7 +242,7 @@ export default function ArticleDetailPage() {
     <main className="article-page">
       <div className="article-container">
         <div className="article-layout">
-          <article className="article-main">
+          <article className="article-main" onClick={handleArticleClick}>
             {isToolbarVisible && toolbarPosition && (
               <HighlightToolbar
                 isVisible={isToolbarVisible}
@@ -262,11 +297,34 @@ export default function ArticleDetailPage() {
               articles={rssArticles.filter((rss) => rss.id !== rssArticle.id)}
             />
           </article>
-          <aside className="article-sidebar" aria-label="Chủ đề nổi bật">
+          <aside className="article-sidebar" aria-label="Highlights và chủ đề nổi bật">
+            <HighlightsSidebar
+              highlights={highlights}
+              onSelect={(highlight) => {
+                setSelectedHighlightId(highlight.id);
+                setSelectedHighlightText(highlight.text);
+              }}
+              onDelete={removeHighlight}
+            />
             <PopularTopics />
           </aside>
         </div>
       </div>
+      {selectedHighlight && (
+        <NoteModal
+          key={selectedHighlight.id}
+          highlight={selectedHighlight}
+          onSave={(note) => {
+            dispatch(updateNote({ highlightId: selectedHighlight.id, note }));
+            closeNoteModal();
+          }}
+          onDelete={() => {
+            dispatch(deleteNote(selectedHighlight.id));
+            closeNoteModal();
+          }}
+          onClose={closeNoteModal}
+        />
+      )}
     </main>
   );
 }

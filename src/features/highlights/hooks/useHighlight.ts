@@ -37,6 +37,7 @@ export function useHighlight(articleId: string) {
 
         dispatch(
           addHighlight({
+            id: highlightId,
             articleId,
             color,
             text: range.text,

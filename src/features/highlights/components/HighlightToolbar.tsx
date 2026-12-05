@@ -17,21 +17,21 @@ export function HighlightToolbar({
 }: HighlightToolbarProps) {
   const toolbarRef = useRef<HTMLDivElement>(null);
   const [adjustedPosition, setAdjustedPosition] = useState<{
+    basedOn: { top: number; left: number };
     top: number;
     left: number;
   } | null>(null);
 
   useEffect(() => {
-    if (!position || !toolbarRef.current) {
-      setAdjustedPosition(null);
-      return;
-    }
+    if (!position) return;
+    if (!toolbarRef.current) return;
 
     const toolbar = toolbarRef.current;
     const toolbarRect = toolbar.getBoundingClientRect();
     const viewportWidth = window.innerWidth;
 
-    let { top, left } = position;
+    let { top } = position;
+    let left = position.left - toolbarRect.width / 2;
 
     if (left + toolbarRect.width > viewportWidth - 20) {
       left = viewportWidth - toolbarRect.width - 20;
@@ -47,7 +47,7 @@ export function HighlightToolbar({
       top = top - toolbarHeight;
     }
 
-    setAdjustedPosition({ top, left });
+    setAdjustedPosition({ basedOn: position, top, left });
   }, [position]);
 
   useEffect(() => {
@@ -81,17 +81,21 @@ export function HighlightToolbar({
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isVisible, onClose]);
 
-  if (!isVisible || !adjustedPosition) {
+  if (!isVisible || !position) {
     return null;
   }
+
+  const displayPosition = adjustedPosition?.basedOn === position
+    ? adjustedPosition
+    : position;
 
   return (
     <div
       ref={toolbarRef}
       className="highlight-toolbar"
       style={{
-        top: `${adjustedPosition.top}px`,
-        left: `${adjustedPosition.left}px`,
+        top: `${displayPosition.top}px`,
+        left: `${displayPosition.left}px`,
       }}
       role="toolbar"
       aria-label="Chọn màu highlight"

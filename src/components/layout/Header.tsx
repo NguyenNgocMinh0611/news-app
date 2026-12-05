@@ -47,6 +47,11 @@ export function Header() {
   const searchValue = location.pathname === '/search'
     ? searchParams.get('q') ?? ''
     : keyword;
+  const [searchDraft, setSearchDraft] = useState(searchValue);
+  const isSearchComposingRef = useRef(false);
+  useEffect(() => {
+    if (!isSearchComposingRef.current) setSearchDraft(searchValue);
+  }, [searchValue]);
   const currentSlug = location.pathname.startsWith('/category/')
     ? location.pathname.split('/').filter(Boolean).at(-1) ?? ''
     : '';
@@ -110,8 +115,7 @@ export function Header() {
     return { pathname: `/category/${slug}`, search: next.toString() ? `?${next}` : '' };
   };
 
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+  const applySearchChange = (value: string) => {
     dispatch(setKeyword(value));
     if (location.pathname === '/search') {
       const next = new URLSearchParams(searchParams);
@@ -130,9 +134,17 @@ export function Header() {
     }
   };
 
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchDraft(value);
+    if (isSearchComposingRef.current) return;
+    applySearchChange(value);
+  };
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const query = searchValue.trim();
+    if (isSearchComposingRef.current) return;
+    const query = searchDraft.trim();
     if (!query) return;
 
     dispatch(addRecentKeyword(query));
@@ -327,7 +339,15 @@ export function Header() {
               aria-label="Tìm kiếm"
               aria-controls="search-suggestions"
               aria-expanded={isSearchFocused && recentKeywords.length > 0}
-              value={searchValue}
+              value={searchDraft}
+              onCompositionStart={() => {
+                isSearchComposingRef.current = true;
+              }}
+              onCompositionEnd={(event) => {
+                isSearchComposingRef.current = false;
+                setSearchDraft(event.currentTarget.value);
+                applySearchChange(event.currentTarget.value);
+              }}
               onChange={handleSearchChange}
               onFocus={() => setIsSearchFocused(true)}
             />
