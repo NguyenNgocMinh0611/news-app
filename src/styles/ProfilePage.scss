@@ -12,12 +12,12 @@
       color: $color-red;
       font-size: $font-size-lg;
     }
-  }
 
-  &__subtitle {
-    margin: $spacing-sm 0 0;
-    color: $color-text-secondary;
-    font-size: $font-size-base;
+    p {
+      margin: $spacing-sm 0 0;
+      color: $color-text-secondary;
+      font-size: $font-size-base;
+    }
   }
 
   &__card {
@@ -37,8 +37,23 @@
     }
 
     p {
-      margin: 0 0 $spacing-base;
+      margin: 0;
       color: $color-text-secondary;
+    }
+
+    &--empty {
+      max-width: 480px;
+      flex-direction: column;
+      align-items: flex-start;
+
+      p {
+        margin-bottom: $spacing-base;
+      }
+
+      a {
+        color: $color-red;
+        text-decoration: underline;
+      }
     }
   }
 
@@ -57,34 +72,27 @@
     text-transform: uppercase;
   }
 
-  &__details {
-    min-width: 0;
+  &__info {
     flex: 1;
-  }
+    min-width: 0;
 
-  &__detail {
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: $spacing-md;
-    padding: $spacing-base 0;
-    border-top: 1px solid $color-border;
-
-    dt {
-      color: $color-text-muted;
-    }
-
-    dd {
-      margin: 0;
+    p {
+      padding-top: $spacing-base;
+      border-top: 1px solid $color-border;
       color: $color-ink;
       font-weight: $font-weight-medium;
       overflow-wrap: anywhere;
+
+      span {
+        display: inline-block;
+        min-width: 80px;
+        color: $color-text-muted;
+        font-weight: $font-weight-normal;
+      }
     }
   }
 
-  &__logout-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: $spacing-sm;
+  &__logout {
     flex-shrink: 0;
     margin-left: auto;
     padding: $spacing-sm $spacing-base;
@@ -96,11 +104,6 @@
     font-weight: $font-weight-medium;
     cursor: pointer;
     transition: $transition-fast;
-
-    svg {
-      width: 16px;
-      height: 16px;
-    }
 
     &:hover {
       background: $color-hover-bg;
@@ -122,21 +125,20 @@
     border: 1px solid $color-border;
     border-radius: $radius-md;
     box-shadow: $shadow-sm;
-  }
 
-  &__stat-value {
-    display: block;
-    color: $color-red;
-    font-size: $font-size-lg;
-    font-weight: $font-weight-bold;
-    line-height: $line-height-tight;
-  }
+    b {
+      display: block;
+      color: $color-red;
+      font-size: $font-size-lg;
+      line-height: $line-height-tight;
+    }
 
-  &__stat-label {
-    display: block;
-    margin-top: $spacing-xs;
-    color: $color-text-secondary;
-    font-size: $font-size-sm;
+    span {
+      display: block;
+      margin-top: $spacing-xs;
+      color: $color-text-secondary;
+      font-size: $font-size-sm;
+    }
   }
 
   &__grid {
@@ -172,23 +174,19 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
 
-  &__recent-item {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: $spacing-base;
-    padding: $spacing-md 0;
-    border-bottom: 1px dashed $color-border;
+    li {
+      padding: $spacing-md 0;
+      border-bottom: 1px dashed $color-border;
 
-    &:first-child {
-      padding-top: 0;
-    }
+      &:first-child {
+        padding-top: 0;
+      }
 
-    &:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
     }
 
     a {
@@ -201,64 +199,57 @@
       }
     }
 
-    time {
-      flex-shrink: 0;
+    p {
+      margin: 4px 0 0;
       color: $color-text-muted;
       font-size: $font-size-xs;
-      white-space: nowrap;
     }
-  }
-
-  &__recent-category {
-    display: block;
-    margin-top: 2px;
-    color: $color-text-muted;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-normal;
   }
 
   &__links {
     display: grid;
     gap: $spacing-md;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing-md;
+      padding: $spacing-base;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      color: $color-text-body;
+      font-weight: $font-weight-medium;
+      transition: $transition-fast;
+
+      span {
+        color: $color-text-muted;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+      }
+
+      &:hover {
+        border-color: $color-red;
+        color: $color-red;
+      }
+    }
   }
 
-  &__shortcut {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $spacing-md;
-    padding: $spacing-base;
-    border: 1px solid $color-border;
+  &__home-link {
+    display: inline-flex;
+    padding: $spacing-sm $spacing-base;
     border-radius: $radius-sm;
-    color: $color-text-body;
+    background: $color-red;
+    color: $color-white;
     font-weight: $font-weight-medium;
-    transition: $transition-fast;
-
-    span {
-      color: $color-text-muted;
-      font-size: $font-size-sm;
-      font-weight: $font-weight-normal;
-    }
 
     &:hover {
-      border-color: $color-red;
-      color: $color-red;
+      background: $color-red-dark;
+      color: $color-white;
     }
   }
 
-  &__inline-link {
-    color: $color-red;
-    text-decoration: underline;
-
-    &:hover {
-      color: $color-red-dark;
-    }
-  }
-
-  &__panel--prefs {
+  &__prefs {
     margin-top: $spacing-lg;
   }
 
@@ -287,7 +278,7 @@
     }
   }
 
-  &__segmented {
+  &__font {
     display: inline-flex;
     flex-shrink: 0;
     overflow: hidden;
@@ -312,7 +303,7 @@
         background: $color-hover-bg;
       }
 
-      &.is-active {
+      &.active {
         background: $color-red;
         color: $color-white;
         font-weight: $font-weight-medium;
@@ -336,6 +327,18 @@
     font: inherit;
     font-size: $font-size-sm;
     cursor: pointer;
+
+    &.on {
+      color: $color-text-body;
+
+      .profile-page__switch-track {
+        background: $color-red;
+      }
+
+      .profile-page__switch-thumb {
+        left: 21px;
+      }
+    }
   }
 
   &__switch-track {
@@ -359,38 +362,6 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     transition: $transition-fast;
   }
-
-  &__switch--on {
-    color: $color-text-body;
-
-    .profile-page__switch-track {
-      background: $color-red;
-    }
-
-    .profile-page__switch-thumb {
-      left: 21px;
-    }
-  }
-
-  &__card--empty {
-    max-width: 480px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  &__link {
-    display: inline-flex;
-    padding: $spacing-sm $spacing-base;
-    border-radius: $radius-sm;
-    background: $color-red;
-    color: $color-white;
-    font-weight: $font-weight-medium;
-
-    &:hover {
-      background: $color-red-dark;
-      color: $color-white;
-    }
-  }
 }
 
 html.dark-mode {
@@ -402,23 +373,28 @@ html.dark-mode {
     color: var(--dm-text);
   }
 
-  .profile-page__subtitle {
+  .profile-page__header p,
+  .profile-page__info p span,
+  .profile-page__empty,
+  .profile-page__stat span,
+  .profile-page__recent p {
     color: var(--dm-text-muted);
   }
 
-  .profile-page__detail {
+  .profile-page__info p {
     border-color: var(--dm-border);
+    color: var(--dm-text);
+  }
 
-    dt {
-      color: var(--dm-text-muted);
-    }
+  .profile-page__card--empty a {
+    color: #ff8a8a;
 
-    dd {
-      color: var(--dm-text);
+    &:hover {
+      color: #ffb3b3;
     }
   }
 
-  .profile-page__logout-btn {
+  .profile-page__logout {
     border-color: var(--dm-border);
     color: var(--dm-text);
 
@@ -429,30 +405,23 @@ html.dark-mode {
     }
   }
 
-  .profile-page__stat-label,
-  .profile-page__empty,
-  .profile-page__recent-item time,
-  .profile-page__recent-category {
-    color: var(--dm-text-muted);
-  }
-
   .profile-page__panel h2 {
     border-color: var(--dm-border);
   }
 
-  .profile-page__recent-item {
+  .profile-page__recent li {
     border-color: var(--dm-border);
+  }
 
-    a {
-      color: var(--dm-text);
+  .profile-page__recent a {
+    color: var(--dm-text);
 
-      &:hover {
-        color: #ff8a8a;
-      }
+    &:hover {
+      color: #ff8a8a;
     }
   }
 
-  .profile-page__shortcut {
+  .profile-page__links a {
     border-color: var(--dm-border);
     color: var(--dm-text);
 
@@ -466,14 +435,6 @@ html.dark-mode {
     }
   }
 
-  .profile-page__inline-link {
-    color: #ff8a8a;
-
-    &:hover {
-      color: #ffb3b3;
-    }
-  }
-
   .profile-page__pref {
     border-color: var(--dm-border);
 
@@ -482,7 +443,7 @@ html.dark-mode {
     }
   }
 
-  .profile-page__segmented {
+  .profile-page__font {
     border-color: var(--dm-border);
 
     button {
@@ -493,7 +454,7 @@ html.dark-mode {
         background: var(--dm-hover);
       }
 
-      &.is-active {
+      &.active {
         background: $color-red;
         color: $color-white;
 
@@ -506,14 +467,20 @@ html.dark-mode {
 
   .profile-page__switch {
     color: var(--dm-text-muted);
-  }
 
-  .profile-page__switch--on {
-    color: var(--dm-text);
+    &.on {
+      color: var(--dm-text);
+    }
   }
 
   .profile-page__switch-track {
     background: var(--dm-border);
+  }
+}
+
+@include respond-to(md) {
+  .profile-page__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -530,18 +497,10 @@ html.dark-mode {
     font-size: 1.5rem;
   }
 
-  .profile-page__logout-btn {
+  .profile-page__logout {
     margin-left: 0;
   }
-}
 
-@include respond-to(md) {
-  .profile-page__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@include respond-to(sm) {
   .profile-page__pref {
     align-items: flex-start;
     flex-direction: column;
