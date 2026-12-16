@@ -1,5 +1,3 @@
-@charset "UTF-8";
-/* Dark mode toàn cục */
 html.dark-mode {
   --dm-bg: #1a1a1a;
   --dm-bg-secondary: #2a2a2a;
@@ -35,7 +33,9 @@ html.dark-mode .top-info__user-dropdown a:hover {
 html.dark-mode .top-info__avatar-btn {
   color: var(--dm-text-muted);
 }
-html.dark-mode .top-info__avatar-btn:hover, html.dark-mode .top-info__avatar-btn:focus-visible, html.dark-mode .top-info__avatar-btn[aria-expanded=true] {
+html.dark-mode .top-info__avatar-btn:hover,
+html.dark-mode .top-info__avatar-btn:focus-visible,
+html.dark-mode .top-info__avatar-btn[aria-expanded=true] {
   background: var(--dm-hover);
   color: #e74c3c;
 }
@@ -46,7 +46,8 @@ html.dark-mode .top-info__user-dropdown {
 html.dark-mode .top-info__user-menu-item {
   color: var(--dm-text);
 }
-html.dark-mode .top-info__user-menu-item:hover, html.dark-mode .top-info__user-menu-item:focus-visible {
+html.dark-mode .top-info__user-menu-item:hover,
+html.dark-mode .top-info__user-menu-item:focus-visible {
   background: var(--dm-hover);
   color: #e74c3c;
 }
@@ -78,7 +79,8 @@ html.dark-mode .search-head__suggestion-item,
 html.dark-mode .search-head__suggestions-header {
   border-color: var(--dm-border);
 }
-html.dark-mode .search-head__suggestion-row:hover, html.dark-mode .search-head__suggestion-row:focus-within {
+html.dark-mode .search-head__suggestion-row:hover,
+html.dark-mode .search-head__suggestion-row:focus-within {
   background: var(--dm-hover);
 }
 html.dark-mode .search-head__suggestion-btn {
@@ -156,10 +158,12 @@ html.dark-mode .article-meta__author {
 html.dark-mode .article-meta__time {
   color: var(--dm-text-muted);
 }
-html.dark-mode .article-category-nav__main, html.dark-mode .article-category-nav__link {
+html.dark-mode .article-category-nav__main,
+html.dark-mode .article-category-nav__link {
   color: var(--dm-text);
 }
-html.dark-mode .article-category-nav__main:hover, html.dark-mode .article-category-nav__link:hover {
+html.dark-mode .article-category-nav__main:hover,
+html.dark-mode .article-category-nav__link:hover {
   color: #e74c3c;
 }
 html.dark-mode .article-image__caption {
@@ -169,7 +173,7 @@ html.dark-mode .popular-topics {
   background: var(--dm-bg-secondary);
   border-color: var(--dm-border);
 }
-html.dark-mode .popular-topics__item + html.dark-mode .popular-topics__item {
+html.dark-mode .popular-topics__item + .popular-topics__item {
   border-top-color: var(--dm-border);
 }
 html.dark-mode .popular-topics__link {
@@ -197,9 +201,7 @@ html.dark-mode .recommended-articles__image-wrapper {
 html.dark-mode .dont-miss__title {
   color: var(--dm-text);
 }
-html.dark-mode .dont-miss__time {
-  color: var(--dm-text-muted);
-}
+html.dark-mode .dont-miss__time,
 html.dark-mode .dont-miss__description {
   color: var(--dm-text-muted);
 }
@@ -210,7 +212,8 @@ html.dark-mode .related-articles__box {
   background-color: var(--dm-bg-secondary);
   border-color: var(--dm-border);
 }
-html.dark-mode .related-articles__item, html.dark-mode .related-articles__item::marker {
+html.dark-mode .related-articles__item,
+html.dark-mode .related-articles__item::marker {
   color: var(--dm-text-muted);
 }
 html.dark-mode .related-articles__link {
@@ -233,7 +236,8 @@ html.dark-mode .text-to-speech__btn {
   border-color: #e74c3c;
   color: #ff8a8a;
 }
-html.dark-mode .text-to-speech__btn:hover, html.dark-mode .text-to-speech__btn--playing {
+html.dark-mode .text-to-speech__btn:hover,
+html.dark-mode .text-to-speech__btn--playing {
   background: #c0392b;
   color: #fff;
 }
@@ -260,9 +264,7 @@ html.dark-mode .featured-article__description {
 html.dark-mode .featured-article-list__title {
   color: var(--dm-text);
 }
-html.dark-mode .featured-article-list__meta {
-  color: var(--dm-text-muted);
-}
+html.dark-mode .featured-article-list__meta,
 html.dark-mode .featured-article-list__description {
   color: var(--dm-text-muted);
 }
@@ -285,7 +287,9 @@ html.dark-mode .article-summary {
   border-color: #704040;
   background: #302323;
 }
-html.dark-mode .article-summary__title, html.dark-mode .article-summary__item, html.dark-mode .article-summary__item strong {
+html.dark-mode .article-summary__title,
+html.dark-mode .article-summary__item,
+html.dark-mode .article-summary__item strong {
   color: var(--dm-text);
 }
 html.dark-mode .article-summary__badge {
@@ -307,10 +311,15 @@ html.dark-mode .comment-form__body {
   background: var(--dm-bg-secondary);
   border-color: var(--dm-border);
 }
-html.dark-mode .comment-form__identity-label, html.dark-mode .comment-form__hint, html.dark-mode .comment-form__item-time, html.dark-mode .comment-form__count {
+html.dark-mode .comment-form__identity-label,
+html.dark-mode .comment-form__hint,
+html.dark-mode .comment-form__item-time,
+html.dark-mode .comment-form__count {
   color: var(--dm-text-muted);
 }
-html.dark-mode .comment-form__option, html.dark-mode .comment-form__item-author, html.dark-mode .comment-form__item-content {
+html.dark-mode .comment-form__option,
+html.dark-mode .comment-form__item-author,
+html.dark-mode .comment-form__item-content {
   color: var(--dm-text);
 }
 html.dark-mode .comment-form__avatar--anonymous {
@@ -376,7 +385,9 @@ html.dark-mode .login-modal__field input {
   border-color: var(--dm-border);
   color: var(--dm-text);
 }
-html.dark-mode .register-modal__field label, html.dark-mode .register-modal__title, html.dark-mode .register-modal__success p,
+html.dark-mode .register-modal__field label,
+html.dark-mode .register-modal__title,
+html.dark-mode .register-modal__success p,
 html.dark-mode .login-modal__field label,
 html.dark-mode .login-modal__title,
 html.dark-mode .login-modal__success p {
@@ -385,9 +396,6 @@ html.dark-mode .login-modal__success p {
 html.dark-mode .register-modal__close,
 html.dark-mode .login-modal__close {
   color: var(--dm-text-muted);
-}
-html.dark-mode {
-  /* Các trang danh sách, bộ lọc và phản hồi */
 }
 html.dark-mode .news-feed__note {
   color: var(--dm-text-muted);
@@ -443,7 +451,8 @@ html.dark-mode .article-filters label {
   color: var(--dm-text-muted);
 }
 html.dark-mode .article-filters select,
-html.dark-mode .article-filters input, html.dark-mode .article-filters__clear {
+html.dark-mode .article-filters input,
+html.dark-mode .article-filters__clear {
   background: var(--dm-bg);
   border-color: var(--dm-border);
   color: var(--dm-text);

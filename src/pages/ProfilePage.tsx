@@ -2,110 +2,78 @@ import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store/Store';
 import { logout } from '@/store/slice/AuthSlice';
-import { setFontSize, type FontSizeLevel } from '@/store/slice/FontSizeSlice';
+import { setFontSize } from '@/store/slice/FontSizeSlice';
 import { toggleDarkMode } from '@/store/slice/DarkModeSlice';
 import { toArticleId } from '@/features/news/components/NewsCard';
 import '@/styles/ProfilePage.scss';
 
-const RECENT_LIMIT = 5;
-
-const FONT_OPTIONS: { level: FontSizeLevel; label: string }[] = [
-  { level: 'small', label: 'Nhỏ' },
-  { level: 'medium', label: 'Vừa' },
-  { level: 'large', label: 'To' },
-];
-
-const dateFormatter = new Intl.DateTimeFormat('vi-VN', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-});
+const fontOptions = [
+  { value: 'small', label: 'Nhỏ' },
+  { value: 'medium', label: 'Vừa' },
+  { value: 'large', label: 'To' },
+] as const;
 
 export function ProfilePage() {
   const dispatch = useDispatch();
-  const loggedInEmail = useSelector((state: RootState) => state.auth.loggedInEmail);
+  const email = useSelector((state: RootState) => state.auth.loggedInEmail);
   const bookmarks = useSelector((state: RootState) => state.bookmark.bookmarks);
   const history = useSelector((state: RootState) => state.readingHistory.history);
-  const fontSizeLevel = useSelector((state: RootState) => state.fontSize.level);
-  const isDarkMode = useSelector((state: RootState) => state.darkMode.enabled);
-  const avatarInitial = loggedInEmail?.trim().charAt(0).toUpperCase() ?? '';
+  const fontSize = useSelector((state: RootState) => state.fontSize.level);
+  const darkMode = useSelector((state: RootState) => state.darkMode.enabled);
+
   const totalReads = history.reduce((sum, item) => sum + item.readCount, 0);
-  const recentHistory = history.slice(0, RECENT_LIMIT);
+  const recentHistory = history.slice(0, 5);
 
   return (
-    <main className="container profile-page">
-      <header className="profile-page__header">
+    <div className="container profile-page">
+      <div className="profile-page__header">
         <h1>Thông tin cá nhân</h1>
-        <p className="profile-page__subtitle">
-          Quản lý tài khoản và theo dõi hoạt động đọc báo của bạn.
-        </p>
-      </header>
+        <p>Quản lý tài khoản và theo dõi hoạt động đọc báo của bạn.</p>
+      </div>
 
-      {loggedInEmail ? (
+      {email ? (
         <>
-          <section className="profile-page__card" aria-label="Thông tin tài khoản">
-            <div className="profile-page__avatar" aria-hidden="true">{avatarInitial}</div>
-            <div className="profile-page__details">
+          <div className="profile-page__card">
+            <div className="profile-page__avatar">{email.charAt(0).toUpperCase()}</div>
+            <div className="profile-page__info">
               <h2>Tài khoản</h2>
-              <dl>
-                <div className="profile-page__detail">
-                  <dt>Email</dt>
-                  <dd>{loggedInEmail}</dd>
-                </div>
-              </dl>
+              <p>
+                <span>Email</span>
+                {email}
+              </p>
             </div>
-            <button
-              type="button"
-              className="profile-page__logout-btn"
-              onClick={() => dispatch(logout())}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <path d="m16 17 5-5-5-5M21 12H9" />
-              </svg>
+            <button className="profile-page__logout" onClick={() => dispatch(logout())}>
               Đăng xuất
             </button>
-          </section>
+          </div>
 
-          <section className="profile-page__stats" aria-label="Thống kê hoạt động">
+          <div className="profile-page__stats">
             <div className="profile-page__stat">
-              <span className="profile-page__stat-value">{bookmarks.length}</span>
-              <span className="profile-page__stat-label">Bài viết đã lưu</span>
+              <b>{bookmarks.length}</b>
+              <span>Bài viết đã lưu</span>
             </div>
             <div className="profile-page__stat">
-              <span className="profile-page__stat-value">{history.length}</span>
-              <span className="profile-page__stat-label">Bài viết đã đọc</span>
+              <b>{history.length}</b>
+              <span>Bài viết đã đọc</span>
             </div>
             <div className="profile-page__stat">
-              <span className="profile-page__stat-value">{totalReads}</span>
-              <span className="profile-page__stat-label">Tổng lượt đọc</span>
+              <b>{totalReads}</b>
+              <span>Tổng lượt đọc</span>
             </div>
-          </section>
+          </div>
 
           <div className="profile-page__grid">
-            <section className="profile-page__panel" aria-labelledby="profile-recent-title">
-              <h2 id="profile-recent-title">Hoạt động gần đây</h2>
+            <div className="profile-page__panel">
+              <h2>Hoạt động gần đây</h2>
               {recentHistory.length > 0 ? (
                 <ul className="profile-page__recent">
                   {recentHistory.map((item) => (
-                    <li key={item.id} className="profile-page__recent-item">
-                      <Link to={`/article/${toArticleId(item.link)}`}>
-                        {item.title}
-                        {item.category && (
-                          <span className="profile-page__recent-category">{item.category}</span>
-                        )}
-                      </Link>
-                      <time dateTime={item.readAt}>
-                        {dateFormatter.format(new Date(item.readAt))}
-                      </time>
+                    <li key={item.id}>
+                      <Link to={`/article/${toArticleId(item.link)}`}>{item.title}</Link>
+                      <p>
+                        {item.category && <span>{item.category} · </span>}
+                        {new Date(item.readAt).toLocaleDateString('vi-VN')}
+                      </p>
                     </li>
                   ))}
                 </ul>
@@ -114,61 +82,52 @@ export function ProfilePage() {
                   Bạn chưa đọc bài viết nào. Các bài viết đã xem sẽ xuất hiện ở đây.
                 </p>
               )}
-            </section>
+            </div>
 
-            <section className="profile-page__panel" aria-labelledby="profile-shortcuts-title">
-              <h2 id="profile-shortcuts-title">Lối tắt</h2>
-              <ul className="profile-page__links">
-                <li>
-                  <Link to="/bookmarks" className="profile-page__shortcut">
-                    Bài viết đã lưu
-                    <span>{bookmarks.length}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/history" className="profile-page__shortcut">
-                    Lịch sử đọc
-                    <span>{history.length}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/" className="profile-page__shortcut">
-                    Trang chủ
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <div className="profile-page__panel">
+              <h2>Lối tắt</h2>
+              <div className="profile-page__links">
+                <Link to="/bookmarks">
+                  Bài viết đã lưu <span>{bookmarks.length}</span>
+                </Link>
+                <Link to="/history">
+                  Lịch sử đọc <span>{history.length}</span>
+                </Link>
+                <Link to="/">
+                  Trang chủ <span>→</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </>
       ) : (
-        <section className="profile-page__card profile-page__card--empty">
+        <div className="profile-page__card profile-page__card--empty">
           <h2>Bạn chưa đăng nhập</h2>
           <p>Đăng nhập để xem thông tin tài khoản và thống kê hoạt động của bạn.</p>
           <p>
-            Bạn vẫn có thể xem <Link to="/bookmarks" className="profile-page__inline-link">bài viết đã lưu</Link>{' '}
-            và <Link to="/history" className="profile-page__inline-link">lịch sử đọc</Link>.
+            Bạn vẫn có thể xem <Link to="/bookmarks">bài viết đã lưu</Link> và{' '}
+            <Link to="/history">lịch sử đọc</Link>.
           </p>
-          <Link to="/" className="profile-page__link">Về trang chủ</Link>
-        </section>
+          <Link to="/" className="profile-page__home-link">
+            Về trang chủ
+          </Link>
+        </div>
       )}
 
-      <section className="profile-page__panel profile-page__panel--prefs" aria-labelledby="profile-prefs-title">
-        <h2 id="profile-prefs-title">Tùy chọn hiển thị</h2>
+      <div className="profile-page__panel profile-page__prefs">
+        <h2>Tùy chọn hiển thị</h2>
 
         <div className="profile-page__pref">
           <div>
             <h3>Cỡ chữ</h3>
             <p>Điều chỉnh cỡ chữ cho toàn bộ trang.</p>
           </div>
-          <div className="profile-page__segmented" role="group" aria-label="Cỡ chữ">
-            {FONT_OPTIONS.map((option) => (
+          <div className="profile-page__font">
+            {fontOptions.map((option) => (
               <button
-                key={option.level}
-                type="button"
-                className={fontSizeLevel === option.level ? 'is-active' : ''}
-                aria-pressed={fontSizeLevel === option.level}
-                onClick={() => dispatch(setFontSize(option.level))}
+                key={option.value}
+                className={fontSize === option.value ? 'active' : ''}
+                onClick={() => dispatch(setFontSize(option.value))}
               >
                 {option.label}
               </button>
@@ -182,19 +141,16 @@ export function ProfilePage() {
             <p>Giao diện tối giúp đọc dễ chịu hơn vào buổi tối.</p>
           </div>
           <button
-            type="button"
-            className={`profile-page__switch${isDarkMode ? ' profile-page__switch--on' : ''}`}
-            role="switch"
-            aria-checked={isDarkMode}
+            className={`profile-page__switch ${darkMode ? 'on' : ''}`}
             onClick={() => dispatch(toggleDarkMode())}
           >
-            <span className="profile-page__switch-track" aria-hidden="true">
+            <span className="profile-page__switch-track">
               <span className="profile-page__switch-thumb" />
             </span>
-            {isDarkMode ? 'Đang bật' : 'Đang tắt'}
+            {darkMode ? 'Đang bật' : 'Đang tắt'}
           </button>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 }
